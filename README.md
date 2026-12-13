@@ -17,3 +17,4 @@ A Learning Management System for FaireNation Academy.
 2. Point the Apache VirtualHost at the folder.
 3. Reload Apache and open the site.
 Read the [deployment notes](docs/deploy.md).
+CI/CD added for deployment 
