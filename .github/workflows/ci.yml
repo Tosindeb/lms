@@ -1,15 +1,30 @@
+
 name: Notes CI
 
 on:
- push:
-  branches: [main]
+  push:
+    branches: [main]
 
 jobs:
- checks:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Check out the code
-      uses: actions/checkout@v4
+  checks:
+    runs-on: ubuntu-latest
 
-    - name: Run a shell command
-      run: echo "The pipeline is alive"
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Run a shell command
+        run: echo "The pipeline is alive"
+
+      - name: Check README file
+        run: test -f README.md
+
+      - name: Check backend directory
+        run: test -d backend
+
+      - name: Check package.json
+        run: test -f backend/package.json
+
+      - name: Display project files
+        run: ls -la
+
